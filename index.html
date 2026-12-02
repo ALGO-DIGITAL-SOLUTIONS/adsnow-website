@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- PREVIEW: de scos la lansarea pe adsnow.ro -->
+<meta name="robots" content="noindex, nofollow">
+<title>ADSNOW: marketing pentru afaceri din Brașov</title>
+<link rel="icon" href="media/favicon.ico">
+<style>
+  @font-face { font-family: "Super Kidboys"; src: url("fonts/super-kidboys.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Garet"; src: url("fonts/garet-book.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Garet"; src: url("fonts/garet-heavy.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+
+  :root {
+    --indigo: #16115E;
+    --violet: #3730AA;
+    --coral: #FF653F;
+    --galben: #FFC85C;
+    --hartie: #F1F0FA;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--hartie);
+    color: var(--indigo);
+    font-family: "Garet", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* granulație riso pe hârtie: stă sub conținut, deci textul rămâne curat */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    opacity: .5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .086 0 0 0 0 .067 0 0 0 0 .37 0 0 0 1.6 -.82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  a { color: inherit; text-decoration: none; }
+  .leg { white-space: nowrap; } /* „business-ul” nu se rupe la cratimă */
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+
+  /* Meniu */
+  header { border-bottom: 2px solid var(--indigo); }
+  .bara { display: flex; align-items: center; gap: 32px; height: 84px; }
+  .logo img { height: 42px; display: block; }
+  nav { margin-left: auto; }
+  nav ul { list-style: none; display: flex; gap: 30px; padding: 0; }
+  nav a { font-weight: 800; font-size: 15px; padding: 6px 0; border-bottom: 2px solid transparent; }
+  nav a:hover { border-color: var(--coral); }
+
+  .btn {
+    display: inline-block;
+    font-weight: 800; font-size: 15px;
+    padding: 13px 22px;
+    border: 2px solid var(--indigo);
+    border-radius: 6px;
+    box-shadow: 4px 4px 0 var(--indigo);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--indigo); }
+  .btn-coral { background: var(--coral); color: #fff; }
+  .btn-alb { background: #fff; }
+  .bara .btn { padding: 10px 18px; font-size: 14px; }
+
+  .meniu-mobil { display: none; margin-left: auto; background: none; border: 2px solid var(--indigo); border-radius: 6px; width: 44px; height: 44px; cursor: pointer; }
+  .meniu-mobil span, .meniu-mobil span::before, .meniu-mobil span::after { display: block; width: 20px; height: 2px; background: var(--indigo); margin: 0 auto; position: relative; content: ""; }
+  .meniu-mobil span::before { position: absolute; top: -6px; }
+  .meniu-mobil span::after { position: absolute; top: 6px; }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 40px; padding: 56px 0 72px; }
+  h1 {
+    font-family: "Garet", sans-serif; font-weight: 800;
+    filter: url(#tusa);
+    font-size: clamp(38px, 4.4vw, 62px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  h1 .sub {
+    background-image: linear-gradient(var(--galben), var(--galben));
+    background-size: 100% .28em;
+    background-position: 0 88%;
+    background-repeat: no-repeat;
+  }
+  .lead { font-size: 19px; line-height: 1.6; margin-top: 26px; max-width: 30em; }
+  .butoane { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 34px; }
+  .ilustratie { position: relative; }
+  .ilustratie video, .ilustratie img {
+    width: 100%; height: auto; display: block; mix-blend-mode: multiply;
+    /* marginile hârtiei se topesc în fundal, ca să nu se vadă dreptunghiul */
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+    mask-composite: intersect;
+  }
+
+  /* căderea de pe scară */
+  .ilustratie .cadere { position: absolute; inset: 0; opacity: 0; transition: opacity .4s; pointer-events: none; }
+  .ilustratie .cadere.on { opacity: 1; transition: opacity .12s; }
+  .ilustratie .bucla { transition: opacity .4s; }
+  .ilustratie.cade .bucla { opacity: 0; transition: opacity .12s; }
+  .scara {
+    position: absolute; left: 44%; top: 50%; width: 18%; height: 46%;
+    background: none; border: 0; padding: 0; cursor: pointer;
+  }
+  .scara:focus-visible { outline: 3px dashed var(--coral); outline-offset: 2px; }
+  .bula {
+    /* deasupra capului lui Alex, când stă jos în fața vitrinei */
+    position: absolute; right: 18%; top: 50%;
+    --coada-x: 78%;
+    font-family: "Garet", sans-serif; font-weight: 800; font-size: clamp(18px, 2.2vw, 28px);
+    background: #fff; color: var(--indigo);
+    padding: 12px 18px; border: 3px solid var(--indigo); border-radius: 22px 26px 20px 24px;
+    box-shadow: 4px 4px 0 var(--indigo);
+    white-space: nowrap; pointer-events: none;
+    opacity: 0; transform: scale(.4) rotate(-6deg); transform-origin: var(--coada-x, 70%) 100%;
+    transition: opacity .15s, transform .25s cubic-bezier(.3, 1.6, .5, 1);
+  }
+  .bula::after {
+    content: ""; position: absolute; left: var(--coada-x, 70%); bottom: -16px;
+    border: 9px solid transparent; border-top: 14px solid var(--indigo); border-bottom: 0;
+  }
+  .bula.on { opacity: 1; transform: scale(1) rotate(-3deg); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ilustratie video, .scara { display: none; }
+  }
+  @media (min-width: 0) and (prefers-reduced-motion: no-preference) {
+    .ilustratie .static { display: none; }
+  }
+
+  nav a, .bara .btn { white-space: nowrap; }
+  /* meniul complet are nevoie de loc; sub 1180px trece pe butonul cu trei linii */
+  @media (max-width: 1180px) {
+    nav, .bara .btn { display: none; }
+    .meniu-mobil { display: block; }
+  }
+  /* Blocul 2: Ce fac */
+  .ce-fac { padding: 72px 0 96px; border-top: 2px solid var(--indigo); }
+  h2 {
+    font-family: "Garet", sans-serif; font-weight: 800;
+    font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; letter-spacing: -0.02em;
+    filter: url(#tusa); max-width: 26em; text-wrap: balance;
+  }
+  /* rândurile celor două coloane stau pe aceeași linie, chiar dacă textele au lungimi diferite */
+  .coloane { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; grid-auto-flow: column; column-gap: 56px; margin-top: 48px; }
+  .coloana { display: contents; }
+  .coloana h3 {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--violet); margin-bottom: 14px;
+  }
+  .coloana h3 svg { width: 16px; height: 20px; flex: none; }
+  .serviciu {
+    display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; align-items: start;
+    padding: 22px 0; border-top: 2px solid var(--indigo);
+  }
+  .coloana .serviciu:last-child { border-bottom: 2px solid var(--indigo); }
+  .serviciu strong { font-weight: 800; font-size: 21px; }
+  .serviciu span { grid-column: 1; font-size: 16px; line-height: 1.55; color: var(--indigo); opacity: .85; }
+  .serviciu .sageata {
+    grid-row: 1 / span 2; grid-column: 2; align-self: center;
+    width: 40px; height: 40px; border: 2px solid var(--indigo); border-radius: 50%;
+    display: grid; place-items: center; font-weight: 800;
+    transition: background .15s, color .15s, transform .15s;
+  }
+  .serviciu:hover .sageata { background: var(--coral); color: #fff; transform: translateX(4px); }
+  .serviciu:hover strong { color: var(--violet); }
+
+  /* Blocul 3: corul (studii de caz) */
+  .rezultate { padding: 72px 0 96px; border-top: 2px solid var(--indigo); }
+  .cor { position: relative; margin-top: 36px; }
+  .cor img, .cor video { width: 100%; height: auto; display: block; mix-blend-mode: multiply;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+    mask-composite: intersect; }
+  .cor .cor-static { display: none; }
+  @media (prefers-reduced-motion: reduce) { .cor .cor-video { display: none; } .cor .cor-static { display: block; } }
+  /* note în plus deasupra clădirii al cărei card e sub mouse */
+  .note { position: absolute; top: 44%; transform: translateX(-50%); display: flex; gap: 10px;
+    font-size: clamp(22px, 2.6vw, 40px); color: var(--coral); font-weight: 800; pointer-events: none; opacity: 0; }
+  .note span { display: inline-block; }
+  .note-1 { left: 33%; } .note-2 { left: 66%; } .note-3 { left: 96%; }
+  .rezultate:has(.caz:nth-child(1):hover) .note-1,
+  .rezultate:has(.caz:nth-child(2):hover) .note-2,
+  .rezultate:has(.caz:nth-child(3):hover) .note-3,
+  .rezultate:has(.caz:nth-child(1):focus-visible) .note-1,
+  .rezultate:has(.caz:nth-child(2):focus-visible) .note-2,
+  .rezultate:has(.caz:nth-child(3):focus-visible) .note-3 { opacity: 1; }
+  .rezultate:has(.caz:hover) .note span,
+  .rezultate:has(.caz:focus-visible) .note span { animation: canta 1.1s ease-in-out infinite; }
+  .note span:nth-child(2) { animation-delay: .18s !important; }
+  .note span:nth-child(3) { animation-delay: .36s !important; }
+  @keyframes canta { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-14px) rotate(8deg); } }
+  .cazuri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 8px; }
+  .caz { display: block; padding: 22px 22px 24px; background: #fff; border: 2px solid var(--indigo); border-radius: 10px;
+    box-shadow: 5px 5px 0 var(--indigo); transition: transform .12s, box-shadow .12s; }
+  .caz:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--coral); }
+  .caz small { display: block; font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--violet); }
+  .caz strong { display: block; font-weight: 800; font-size: 22px; margin-top: 6px; }
+  .caz p { margin-top: 10px; font-size: 16px; line-height: 1.5; }
+  .toate { display: inline-block; margin-top: 30px; font-weight: 800; border-bottom: 2px solid var(--coral); padding-bottom: 2px; }
+  .toate:hover { color: var(--violet); }
+
+  /* Blocul 4: consultanță din partea casei */
+  .consultanta { padding: 72px 0 96px; border-top: 2px solid var(--indigo); display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
+  .consultanta .lead { margin-top: 18px; }
+  .consultanta .lead strong { font-weight: 800; }
+  .partitura { list-style: none; padding: 0; margin-top: 22px; }
+  .partitura li { padding: 14px 0 14px 34px; border-top: 2px solid var(--indigo); position: relative; font-size: 16px; line-height: 1.55; }
+  .partitura li:last-child { border-bottom: 2px solid var(--indigo); }
+  .partitura li::before { content: "♪"; position: absolute; left: 4px; top: 12px; color: var(--coral); font-weight: 800; font-size: 20px; }
+  .partitura strong { font-weight: 800; }
+  .dupa { margin-top: 20px; font-size: 17px; line-height: 1.55; }
+  .hotarat { margin-top: 14px; font-size: 16px; line-height: 1.55; }
+  .hotarat a { font-weight: 800; border-bottom: 2px solid var(--coral); }
+  .hotarat a:hover { color: var(--violet); }
+  .card-cere { background: #fff; border: 2px solid var(--indigo); border-radius: 12px; box-shadow: 6px 6px 0 var(--indigo); padding: 30px; }
+  .card-cere h3 { font-weight: 800; font-size: 22px; }
+  .card-cere .mic { font-size: 15px; line-height: 1.5; margin-top: 6px; opacity: .85; }
+  .card-cere .btn { display: block; text-align: center; margin-top: 18px; }
+  .sau { display: flex; align-items: center; gap: 12px; margin: 26px 0 18px; font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--violet); }
+  .sau::before, .sau::after { content: ""; flex: 1; height: 2px; background: var(--indigo); opacity: .25; }
+  .card-cere label { display: block; font-weight: 800; font-size: 14px; margin-top: 14px; }
+  .card-cere input[type=text], .card-cere input[type=email] { width: 100%; margin-top: 6px; padding: 12px 14px; font: inherit; font-size: 16px; color: var(--indigo);
+    border: 2px solid var(--indigo); border-radius: 8px; background: var(--hartie); }
+  .card-cere input:focus { outline: 3px solid var(--galben); outline-offset: 1px; }
+  .bifa { display: flex !important; gap: 10px; align-items: flex-start; font-weight: 400 !important; font-size: 14px !important; line-height: 1.45; }
+  .bifa input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--coral); flex: none; }
+  .multumim { display: none; margin-top: 16px; font-weight: 800; color: var(--violet); }
+
+  @media (max-width: 960px) {
+    nav, .bara .btn { display: none; }
+    .meniu-mobil { display: block; }
+    .hero { grid-template-columns: 1fr; padding: 32px 0 56px; gap: 28px; }
+    .lead { font-size: 17px; }
+    .ce-fac { padding: 48px 0 64px; }
+    .coloane { display: block; margin-top: 32px; }
+    .coloana { display: block; }
+    .coloana + .coloana { margin-top: 36px; }
+    .serviciu strong { font-size: 19px; }
+    .rezultate { padding: 48px 0 64px; }
+    .cazuri { grid-template-columns: 1fr; gap: 18px; }
+    .consultanta { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 64px; }
+    .card-cere { padding: 22px; }
+  }
+  header.deschis nav { display: block; position: absolute; top: 86px; left: 0; right: 0; background: var(--hartie); border-bottom: 2px solid var(--indigo); padding: 16px 28px 24px; z-index: 5; }
+  header.deschis nav ul { flex-direction: column; gap: 14px; }
+  header.deschis nav a { font-size: 18px; }
+</style>
+</head>
+<body>
+<!-- tușa desenată pentru titluri: linie ușor tremurată + umbra galbenă decalată, ca la riso -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="tusa" x="-3%" y="-15%" width="106%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="unda"/>
+    <feDisplacementMap in="SourceGraphic" in2="unda" scale="3" xChannelSelector="R" yChannelSelector="G" result="tremurat"/>
+    <feOffset in="tremurat" dx="3" dy="3" result="decalat"/>
+    <feFlood flood-color="#FFC85C"/>
+    <feComposite in2="decalat" operator="in" result="galben"/>
+    <feMerge><feMergeNode in="galben"/><feMergeNode in="tremurat"/></feMerge>
+  </filter>
+</svg>
+
+<header>
+  <div class="wrap bara">
+    <a class="logo" href="#" aria-label="ADSNOW, acasă"><img src="media/logo-garet-desenat.svg" alt="ADSNOW"></a>
+    <nav aria-label="Navigare principală">
+      <ul>
+        <li><a href="#">Servicii</a></li>
+        <li><a href="#">Studii de caz</a></li>
+        <li><a href="#">Prețuri</a></li>
+        <li><a href="#">Despre mine</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-coral" href="#consultanta">Consultanță din partea casei</a>
+    <button class="meniu-mobil" aria-label="Deschide meniul" onclick="this.closest('header').classList.toggle('deschis')"><span></span></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Vrei să fii ușor de găsit și <span class="sub">greu de refuzat?</span></h1>
+      <p class="lead">Lasă-ți <span class="leg">business-ul</span> să vorbească pentru tine pe Google, pe site și pe social media. Eu îl învăț ce să spună, iar tu îți vezi liniștit de afacere.</p>
+      <div class="butoane">
+        <a class="btn btn-coral" href="#consultanta">Consultanță din partea casei</a>
+        <a class="btn btn-alb" href="#rezultate">Vezi rezultatele</a>
+      </div>
+    </div>
+    <div class="ilustratie">
+      <video class="bucla" autoplay muted loop playsinline poster="media/hero-megafon.jpg" aria-label="Alex reglează un megafon uriaș pe firma unei brutării, iar trecătorii se întorc spre el">
+        <source src="media/hero-megafon.mp4" type="video/mp4">
+      </video>
+      <video class="cadere" muted playsinline preload="auto" aria-hidden="true">
+        <source src="media/hero-cadere.mp4" type="video/mp4">
+      </video>
+      <img class="static" src="media/hero-megafon.jpg" alt="Alex reglează un megafon uriaș pe firma unei brutării, iar trecătorii se întorc spre el">
+      <button class="scara" type="button" aria-label="Clatină scara"></button>
+      <div class="bula" aria-live="polite">Care-i șpilul?</div>
+    </div>
+  </section>
+
+  <section class="ce-fac" id="servicii">
+    <h2>Și cum îmi faci <span class="leg">business-ul</span> să cânte?</h2>
+    <div class="coloane">
+      <div class="coloana">
+        <h3><svg viewBox="0 0 100 120" aria-hidden="true"><path fill="#FF653F" d="M50 116C38 98 10 74 10 46C10 24 28 6 50 6C72 6 90 24 90 46C90 74 62 98 50 116Z"/></svg>Ușor de găsit</h3>
+        <a class="serviciu" href="#">
+          <strong>Profilul de Google</strong>
+          <span>Îl pun să răspundă primul când cineva îl caută. Cu poze, program, servicii și oferte la zi, are un cuvânt de spus în fața concurenței.</span>
+          <i class="sageata" aria-hidden="true">→</i>
+        </a>
+        <a class="serviciu" href="#">
+          <strong>Reclame pe Google și social media</strong>
+          <span>Îi dau megafonul la maximum când vrei vânzări acum. Am grijă să iasă în evidență și să lase un ecou profitabil, nu doar zgomot.</span>
+          <i class="sageata" aria-hidden="true">→</i>
+        </a>
+      </div>
+      <div class="coloana">
+        <h3><svg viewBox="0 0 100 120" aria-hidden="true"><path fill="#FF653F" d="M50 116C38 98 10 74 10 46C10 24 28 6 50 6C72 6 90 24 90 46C90 74 62 98 50 116Z"/></svg>Greu de refuzat</h3>
+        <a class="serviciu" href="#">
+          <strong>Site de prezentare</strong>
+          <span>Îi construiesc o casă digitală unde stă pe îndelete de vorbă cu clienții. Primitoare și unică, una în care oamenii se regăsesc.</span>
+          <i class="sageata" aria-hidden="true">→</i>
+        </a>
+        <a class="serviciu" href="#">
+          <strong>Conținut video și grafic</strong>
+          <span>Îl las să-și spună povestea cu o voce care chiar îl reprezintă: reels, carusele și afișe care vorbesc de la sine.</span>
+          <i class="sageata" aria-hidden="true">→</i>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="rezultate" id="rezultate">
+    <h2>Și unde s-a mai auzit așa ceva?</h2>
+    <div class="cor">
+      <video class="cor-video" autoplay muted loop playsinline preload="none" poster="media/cor-poster.jpg" aria-label="Trei clădiri desenate cântă în cor, un atelier de parbrize, un cabinet de psihologie și un bloc cu balcoane, iar Alex le dirijează cu bagheta">
+        <source src="media/cor.mp4" type="video/mp4">
+      </video>
+      <img class="cor-static" src="media/cor.jpg" alt="Trei clădiri desenate cântă în cor, un atelier de parbrize, un cabinet de psihologie și un bloc cu balcoane, iar Alex le dirijează cu bagheta" width="1800" height="1018" loading="lazy">
+      <div class="note note-1" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></div>
+      <div class="note note-2" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></div>
+      <div class="note note-3" aria-hidden="true"><span>♪</span><span>♫</span><span>♪</span></div>
+    </div>
+    <div class="cazuri">
+      <a class="caz" href="#">
+        <small>Profilul de Google</small>
+        <strong>Armour Glass</strong>
+        <p>Top 3 pe Google Maps la „parbrize brasov”, cu 5,0 din 88 de recenzii.</p>
+      </a>
+      <a class="caz" href="#">
+        <small>Site și SEO</small>
+        <strong>Albastru Infinit</strong>
+        <p>De peste două ori mai multe afișări în Google, din căutări fără numele cabinetului.</p>
+      </a>
+      <a class="caz" href="#">
+        <small>Site de prezentare</small>
+        <strong>Ozone Residence</strong>
+        <p>Site construit de la zero pentru un dezvoltator imobiliar.</p>
+      </a>
+    </div>
+    <a class="toate" href="#">Toate studiile de caz →</a>
+  </section>
+  <section class="consultanta" id="consultanta">
+    <div>
+      <h2>Bun, și <span class="leg">business-ul</span> meu cum se aude acum?</h2>
+      <p class="lead">Îmi spui cum se numește <span class="leg">business-ul</span> tău, iar eu îți pregătesc o <strong>consultanță din partea casei</strong>:</p>
+      <ul class="partitura">
+        <li><strong>Ce caută clienții tăi:</strong> căutările reale din zona ta și câți oameni le fac lunar.</li>
+        <li><strong>Cât de tare se aude acum:</strong> unde apari la fiecare căutare, pe Google Maps și în rezultate.</li>
+        <li><strong>Cine cântă mai tare:</strong> ce au primii 3 concurenți și ție îți lipsește.</li>
+        <li><strong>Pașii, în ordine:</strong> ce e de făcut, ca să-l poți face să cânte și singur.</li>
+      </ul>
+      <p class="dupa">Apoi stăm de vorbă online, 30 de minute, și ți-o explic pas cu pas.</p>
+      <p class="hotarat">Te-ai hotărât deja? Sună-mă direct la <a href="tel:+40771587498">0771 587 498</a> sau scrie-mi pe <a href="https://wa.me/40771587498" target="_blank" rel="noopener">WhatsApp</a>.</p>
+    </div>
+    <div class="card-cere">
+      <h3>Discuția de 30 de minute</h3>
+      <p class="mic">Alegi ora care îți convine, din calendarul meu.</p>
+      <a class="btn btn-coral" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ088iYoP8qivBAW90GhpUTrlbRxXL44pBowde_sQ_Csddo0qO_Eai7wicjCbhooh6JdtGI4g8uH" target="_blank" rel="noopener">Programează discuția</a>
+      <div class="sau">sau</div>
+      <h3>Vreau doar documentul</h3>
+      <p class="mic">Ajunge pe email în 24 de ore.</p>
+      <form id="doar-documentul">
+        <label for="f-business">Numele <span class="leg">business-ul</span>ui sau linkul de Google Maps</label>
+        <input type="text" id="f-business" name="business" required autocomplete="organization">
+        <label for="f-email">Emailul tău</label>
+        <input type="email" id="f-email" name="email" required autocomplete="email">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <label class="bifa"><input type="checkbox" name="newsletter" value="da"> Vreau să primesc și articolele noi de pe blog.</label>
+        <button class="btn btn-alb" type="submit" style="width:100%;cursor:pointer;font:inherit;font-weight:800">Vreau doar documentul</button>
+        <p class="multumim" role="status">Mulțumesc! Îți trimit documentul în 24 de ore.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+  (() => {
+    const bucla = document.querySelector('.bucla');
+    const cadere = document.querySelector('.cadere');
+    const bula = document.querySelector('.bula');
+    const scara = document.querySelector('.scara');
+    const ATERIZARE = 2.7; // secunda din clip în care Alex ajunge jos
+    let ocupat = false, aratat = false;
+
+    scara.addEventListener('click', () => {
+      if (ocupat) return;
+      ocupat = true; aratat = false;
+      cadere.currentTime = 0;
+      cadere.play();
+      cadere.classList.add('on');
+      cadere.parentElement.classList.add('cade');
+      bucla.pause();
+    });
+
+    cadere.addEventListener('timeupdate', () => {
+      if (!aratat && cadere.currentTime >= ATERIZARE) { aratat = true; bula.classList.add('on'); }
+    });
+
+    cadere.addEventListener('ended', () => {
+      setTimeout(() => {
+        bula.classList.remove('on');
+        bucla.currentTime = 0;
+        bucla.play();
+        cadere.classList.remove('on');
+        cadere.parentElement.classList.remove('cade');
+        setTimeout(() => { ocupat = false; }, 400);
+      }, 1800);
+    });
+  })();
+</script>
+<script>
+  // „Vreau doar documentul”: trimite datele în Google Sheet (Apps Script), care îi scrie și lui Alex
+  const URL_FORMULAR = 'https://script.google.com/macros/s/AKfycbzkkzkp7gyHLQR8b9AtGTQ_VrOcYPJNvA-swLaOZtZ7MHpjLgSMK4uHmRP74zbve2OP/exec';
+  const formular = document.getElementById('doar-documentul');
+  formular.addEventListener('submit', async e => {
+    e.preventDefault();
+    const buton = formular.querySelector('button[type=submit]');
+    buton.disabled = true; buton.textContent = 'Se trimite…';
+    const date = new URLSearchParams(new FormData(formular));
+    date.set('sursa', 'site');
+    try {
+      await fetch(URL_FORMULAR, { method: 'POST', mode: 'no-cors', body: date });
+      formular.querySelectorAll('input, button').forEach(x => x.disabled = true);
+      buton.textContent = 'Trimis';
+      formular.querySelector('.multumim').style.display = 'block';
+    } catch (err) {
+      buton.disabled = false; buton.textContent = 'Vreau doar documentul';
+      alert('Nu s-a trimis. Încearcă din nou sau scrie-mi pe WhatsApp.');
+    }
+  });
+</script>
+</body>
+</html>

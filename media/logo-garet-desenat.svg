@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-61 -804 4427 1015" role="img" aria-label="ADSNOW"><title>ADSNOW</title>
+<defs>
+  <g id="art"><path fill="#16115E" d="M34 -154Q34 -228 83.0 -272.5Q132 -317 215 -317H385V-349Q385 -369 368.5 -382.5Q352 -396 327 -396Q304 -396 288.0 -384.0Q272 -372 270 -352H60Q72 -448 140.5 -497.5Q209 -547 328 -547Q463 -547 535.0 -484.0Q607 -421 607 -301V0H444L421 -58Q387 -23 339.5 -5.0Q292 13 235 13Q142 13 88.0 -32.0Q34 -77 34 -154ZM308 -128Q344 -128 366.0 -149.0Q388 -170 388 -205V-212H308Q282 -212 267.0 -200.5Q252 -189 252 -170Q252 -151 267.0 -139.5Q282 -128 308 -128Z"/><path fill="#16115E" d="M678 -266Q678 -349 712.0 -412.5Q746 -476 807.5 -511.5Q869 -547 948 -547Q1026 -547 1086 -513V-740H1314V0H1151L1131 -52Q1096 -20 1049.5 -3.0Q1003 14 948 14Q869 14 807.5 -21.0Q746 -56 712.0 -119.5Q678 -183 678 -266ZM996 -170Q1039 -170 1065.5 -196.5Q1092 -223 1092 -266Q1092 -309 1065.5 -336.0Q1039 -363 996 -363Q953 -363 926.5 -336.0Q900 -309 900 -266Q900 -223 926.5 -196.5Q953 -170 996 -170Z"/><path fill="#16115E" d="M1395 -175H1615Q1615 -155 1627.5 -142.0Q1640 -129 1660 -129Q1677 -129 1687.0 -137.5Q1697 -146 1697 -160Q1697 -178 1675.0 -189.5Q1653 -201 1602 -208Q1498 -223 1448.5 -264.0Q1399 -305 1399 -376Q1399 -459 1464.5 -503.0Q1530 -547 1654 -547Q1773 -547 1838.0 -500.0Q1903 -453 1908 -362H1696Q1695 -383 1683.0 -394.0Q1671 -405 1650 -405Q1633 -405 1623.5 -397.0Q1614 -389 1614 -375Q1614 -357 1635.0 -347.0Q1656 -337 1714 -328Q1816 -313 1866.5 -271.0Q1917 -229 1917 -159Q1917 -76 1849.0 -30.5Q1781 15 1657 15Q1536 15 1465.5 -36.0Q1395 -87 1395 -175Z"/><path fill="#16115E" d="M2000 -533H2162L2184 -477Q2216 -511 2261.0 -529.0Q2306 -547 2360 -547Q2463 -547 2523.0 -485.5Q2583 -424 2583 -317V0H2355V-289Q2355 -326 2339.0 -345.0Q2323 -364 2293 -364Q2262 -364 2245.0 -344.0Q2228 -324 2228 -286V0H2000Z"/><path fill="#FF653F" d="M2973.0 145.7C2890.0 39.8 2696.2 -101.3 2696.2 -266.0C2696.2 -418.9 2820.1 -542.8 2973.0 -542.8C3125.9 -542.8 3249.8 -418.9 3249.8 -266.0C3249.8 -101.3 3056.0 39.8 2973.0 145.7Z"/><path fill="#F1F0FA" stroke="#F1F0FA" stroke-width="41.5" stroke-linejoin="round" d="M2910.7 -376.7L2910.7 -171.9L3090.6 -266.0Z"/><path fill="#16115E" d="M3289 -533H3524L3562 -400L3604 -267H3607L3649 -400L3687 -533H3873L3911 -400L3952 -267H3956L3998 -400L4037 -533H4271L4083 0H3862L3782 -255H3778L3698 0H3478Z"/></g>
+  <filter id="cerneala" x="-5%" y="-15%" width="110%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.0082" numOctaves="2" seed="7" result="unda"/>
+    <feDisplacementMap in="SourceGraphic" in2="unda" scale="34.7" xChannelSelector="R" yChannelSelector="G" result="tremurat"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.0263" numOctaves="1" seed="3" result="fin"/>
+    <feDisplacementMap in="tremurat" in2="fin" scale="9.3" xChannelSelector="R" yChannelSelector="G" result="margine"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.4121" numOctaves="1" seed="11" result="gran"/>
+    <feColorMatrix in="gran" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -30 21.5" result="goluri"/>
+    <feComposite in="margine" in2="goluri" operator="in"/>
+  </filter>
+  <filter id="galben" x="-5%" y="-15%" width="110%" height="130%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.0082" numOctaves="2" seed="21" result="unda"/>
+    <feDisplacementMap in="SourceGraphic" in2="unda" scale="40.0" xChannelSelector="R" yChannelSelector="G" result="tremurat"/>
+    <feFlood flood-color="#FFC85C"/>
+    <feComposite in2="tremurat" operator="in"/>
+  </filter>
+</defs>
+<use href="#art" xlink:href="#art" transform="translate(45.4 34.7)" filter="url(#galben)"/>
+<use href="#art" xlink:href="#art" filter="url(#cerneala)"/>
+</svg>
