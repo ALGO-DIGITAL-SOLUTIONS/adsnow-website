@@ -318,3 +318,19 @@ header.deschis nav a { font-size: 18px; }
   .bun-de-stiut { grid-template-columns: 1fr; }
   .final { padding: 48px 0 64px; }
 }
+
+/* butoane cu pin-ul-play din logo */
+.pin-play { width: 16px; height: 20px; flex: none; }
+.btn-play { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 20px; }
+.btn-play .pin { fill: #fff; }
+.btn-play .play { fill: var(--coral); stroke: var(--coral); }
+.nota-cta { margin-top: 10px; font-size: 14px; text-align: center; opacity: .8; }
+.promo .eticheta { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--indigo); box-shadow: 3px 3px 0 var(--indigo);
+  transition: transform .12s, box-shadow .12s, background .2s; animation: semnal 2.4s ease-in-out infinite; }
+.promo .eticheta .pin { fill: #fff; }
+.promo .eticheta .play { fill: var(--coral); stroke: var(--coral); transition: fill .2s, stroke .2s; }
+.promo .eticheta:hover, .promo .eticheta:focus-visible { animation: none; background: var(--coral); transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--indigo); }
+.promo .eticheta:hover .play, .promo .eticheta:focus-visible .play { fill: var(--indigo); stroke: var(--indigo); }
+/* alternare lentă indigo / corai, ca să atragă privirea fără să clipească agresiv */
+@keyframes semnal { 0%, 55%, 100% { background: var(--indigo); } 70%, 85% { background: var(--coral); } }
+@media (prefers-reduced-motion: reduce) { .promo .eticheta { animation: none; } }
