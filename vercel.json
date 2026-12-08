@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "echo fara-instalare",
+  "buildCommand": "echo fara-build",
+  "outputDirectory": "."
+}
