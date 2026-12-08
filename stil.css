@@ -493,3 +493,57 @@ header.deschis .sub-meniu a { font-size: 16px; padding: 6px 14px; }
 .interzis-mesaj strong { font-weight: 800; font-size: 20px; }
 .interzis-mesaj p { margin-top: 8px; font-size: 16px; line-height: 1.55; }
 .calculator > [hidden] { display: none !important; }
+
+/* Profilul de Google: harta din telefon */
+.harta {
+  position: relative; height: 110px; margin-top: 14px; border: 2px solid var(--indigo); border-radius: 12px; overflow: hidden;
+  background:
+    linear-gradient(28deg, transparent 46%, #fff 46%, #fff 54%, transparent 54%),
+    linear-gradient(-62deg, transparent 47%, #fff 47%, #fff 53%, transparent 53%),
+    linear-gradient(90deg, transparent 70%, #CFEBD2 70%),
+    var(--hartie);
+}
+.ac {
+  position: absolute; width: 26px; height: 26px; display: grid; place-items: center;
+  border: 2px solid var(--indigo); border-radius: 50% 50% 50% 0; transform: rotate(-45deg);
+  background: #fff; font-weight: 800; font-size: 12px; color: var(--indigo);
+}
+.ac i { transform: rotate(45deg); font-style: normal; }
+.ac-1 { left: 30%; top: 22px; background: var(--coral); color: #fff; width: 32px; height: 32px; font-size: 14px; }
+.ac-2 { left: 62%; top: 50px; }
+.ac-3 { left: 14%; top: 64px; }
+.fisa strong { margin-top: 0; }
+.telefon-harta .bula-tel { top: 118px; }
+.fisa .stele { margin-top: 4px; font-size: 13px; }
+.fisa .stele b { font-weight: 800; }
+.fisa .stele span { color: #E8A100; letter-spacing: 1px; }
+
+/* Verifică-ți profilul */
+.verifica { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; margin-top: 36px; align-items: start; }
+.lista-verifica .bifa { padding: 13px 0; border-top: 2px solid rgba(22, 17, 94, .12); font-size: 16px !important; cursor: pointer; }
+.lista-verifica .bifa:first-child { border-top: 2px solid var(--indigo); }
+.lista-verifica .bifa:last-child { border-bottom: 2px solid var(--indigo); }
+.lista-verifica .bifa:has(input:checked) { color: var(--violet); }
+.rezultat-verifica { background: #fff; border: 2px solid var(--indigo); border-radius: 12px; box-shadow: 6px 6px 0 var(--indigo); padding: 26px 28px; position: sticky; top: 24px; }
+.scor { font-weight: 800; font-size: 20px; }
+.scor b { font-size: 48px; color: var(--coral); }
+.lipsa { list-style: none; padding: 0; margin: 0; }
+.lipsa li { position: relative; padding: 6px 0 6px 24px; font-size: 15px; line-height: 1.5; }
+.lipsa li::before { content: "♪"; position: absolute; left: 2px; top: 5px; color: var(--coral); font-weight: 800; }
+#v-lipsa-bloc[hidden] { display: none; }
+
+/* Kitul de recenzii */
+.kit-cod { display: flex; gap: 18px; align-items: center; margin-top: 10px; padding: 16px; border: 2px dashed var(--indigo); border-radius: 10px; background: #FFF6E0; }
+.qr { width: 96px; height: 96px; flex: none; border: 2px solid var(--indigo); border-radius: 6px; }
+.kit-cod strong { font-weight: 800; font-size: 20px; }
+.kit-cod p { margin-top: 4px; font-size: 15px; line-height: 1.45; }
+.mesaj-wa { margin-top: 16px; padding: 14px 16px; background: #DCF8C6; border: 2px solid var(--indigo); border-radius: 14px 14px 14px 2px; }
+.mesaj-wa small { display: block; font-weight: 800; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--violet); }
+.mesaj-wa p { margin-top: 6px; font-size: 15px; line-height: 1.5; }
+.caz-unic { grid-template-columns: minmax(0, 420px); margin-top: 32px; }
+@media (max-width: 760px) { .caz-unic { grid-template-columns: 1fr; } }
+
+@media (max-width: 960px) {
+  .verifica { grid-template-columns: 1fr; gap: 28px; }
+  .rezultat-verifica { position: static; padding: 20px; }
+}
